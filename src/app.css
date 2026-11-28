@@ -1,26 +1,45 @@
+/* Dark theme (default). The light theme below overrides these colours. */
 :root {
+	color-scheme: dark;
+
 	--header-bg: #0e1712;
 	--bg: #0a110d;
 	--bg-alt: #0d1610;
 	--surface: #101a14;
+	--grad-start: #000;
 
-	/* Black fading into each colour, at 45° */
-	--grad-bg: linear-gradient(45deg, #000, var(--bg));
-	--grad-alt: linear-gradient(45deg, #000, var(--bg-alt));
-	--grad-surface: linear-gradient(45deg, #000, var(--surface));
-
-	/* Lines that fade out, used with `border-image: <token> 1` */
-	--fade-line: linear-gradient(90deg, #3e5245, transparent 85%);
-	--fade-accent: linear-gradient(90deg, var(--accent), transparent 85%);
-	--fade-box: linear-gradient(135deg, #46604f, transparent 75%);
 	--line: #223027;
 	--line-strong: #2c3a30;
+	--line-fade-from: #3e5245;
+	--box-fade-from: #46604f;
 
 	--text: #e9f1e4;
 	--text-body: #c3cdc0;
 	--text-muted: #8c988e;
 	--accent: #c9db6b;
 	--accent-ink: #0e1712;
+	/* accent used as text or thin lines; darker in light mode for contrast */
+	--accent-text: #c9db6b;
+
+	--footer-grad: linear-gradient(45deg, #000 0%, #121212 45%, #2e2e2e 100%);
+	--footer-text: #9a9a9a;
+	--footer-strong: #f2f2f2;
+	--footer-body: #b8b8b8;
+	--footer-link: #e6e6e6;
+	--footer-fine-link: #d0d0d0;
+	--footer-rule: rgba(255, 255, 255, 0.18);
+	--claude: #d97757;
+	--claude-hover: #e8957a;
+
+	/* Gradient start fading into each colour, at 45° */
+	--grad-bg: linear-gradient(45deg, var(--grad-start), var(--bg));
+	--grad-alt: linear-gradient(45deg, var(--grad-start), var(--bg-alt));
+	--grad-surface: linear-gradient(45deg, var(--grad-start), var(--surface));
+
+	/* Lines that fade out, used with `border-image: <token> 1` */
+	--fade-line: linear-gradient(90deg, var(--line-fade-from), transparent 85%);
+	--fade-accent: linear-gradient(90deg, var(--accent-text), transparent 85%);
+	--fade-box: linear-gradient(135deg, var(--box-fade-from), transparent 75%);
 
 	--font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
 	--font-body: 'Inter', system-ui, sans-serif;
@@ -28,6 +47,39 @@
 
 	--container: 1180px;
 	--gutter: clamp(16px, 5vw, 76px);
+}
+
+/* Light theme: set on <html data-theme="light"> by the script in app.html and ThemeToggle */
+:root[data-theme='light'] {
+	color-scheme: light;
+
+	--header-bg: #f1f4ec;
+	--bg: #f6f8f2;
+	--bg-alt: #edf1e6;
+	--surface: #e3e9da;
+	--grad-start: #fff;
+
+	--line: #d5dccb;
+	--line-strong: #c2cbb5;
+	--line-fade-from: #a3b096;
+	--box-fade-from: #8fa080;
+
+	--text: #142018;
+	--text-body: #34423a;
+	--text-muted: #5d6a60;
+	--accent: #c9db6b;
+	--accent-ink: #142018;
+	--accent-text: #55701a;
+
+	--footer-grad: linear-gradient(45deg, #fff 0%, #ededed 45%, #d6d6d6 100%);
+	--footer-text: #555;
+	--footer-strong: #111;
+	--footer-body: #3d3d3d;
+	--footer-link: #1c1c1c;
+	--footer-fine-link: #2a2a2a;
+	--footer-rule: rgba(0, 0, 0, 0.18);
+	--claude: #c15f3c;
+	--claude-hover: #a34d2f;
 }
 
 *,
@@ -91,7 +143,7 @@ a {
 .eyebrow {
 	display: block;
 	margin-bottom: 20px;
-	color: var(--accent);
+	color: var(--accent-text);
 	font-family: var(--font-mono);
 	font-size: 0.75rem;
 	letter-spacing: 0.12em;
@@ -116,7 +168,7 @@ a {
 }
 
 .text-link:hover {
-	color: var(--accent);
+	color: var(--accent-text);
 }
 
 .btn {

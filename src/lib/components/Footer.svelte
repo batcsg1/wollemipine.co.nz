@@ -35,8 +35,8 @@
 	footer {
 		position: relative;
 		padding: clamp(64px, 9vw, 104px) 0 40px;
-		background: linear-gradient(45deg, #000 0%, #121212 45%, #2e2e2e 100%);
-		color: #9a9a9a;
+		background: var(--footer-grad);
+		color: var(--footer-text);
 		font-size: 0.875rem;
 	}
 
@@ -48,7 +48,7 @@
 		left: 0;
 		right: 0;
 		height: 2px;
-		background: linear-gradient(90deg, var(--accent), transparent 70%);
+		background: linear-gradient(90deg, var(--accent-text), transparent 70%);
 	}
 
 	.top {
@@ -67,7 +67,7 @@
 	}
 
 	.name {
-		color: #f2f2f2;
+		color: var(--footer-strong);
 		font-family: var(--font-display);
 		font-weight: 400;
 		font-size: 1.75rem;
@@ -76,7 +76,7 @@
 	}
 
 	.tagline {
-		color: #b8b8b8;
+		color: var(--footer-body);
 		font-size: 1rem;
 		margin-bottom: 8px;
 	}
@@ -84,7 +84,7 @@
 	.heading {
 		display: block;
 		margin-bottom: 18px;
-		color: var(--accent);
+		color: var(--accent-text);
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		letter-spacing: 0.12em;
@@ -100,14 +100,14 @@
 	}
 
 	nav a {
-		color: #e6e6e6;
+		color: var(--footer-link);
 		font-weight: 600;
 		text-decoration: none;
 		transition: color 0.15s;
 	}
 
 	nav a:hover {
-		color: var(--accent);
+		color: var(--accent-text);
 	}
 
 	.bottom {
@@ -115,8 +115,8 @@
 		grid-template-columns: 1fr 1fr;
 		gap: 16px 48px;
 		padding-top: 28px;
-		border-top: 1px solid rgba(255, 255, 255, 0.1);
-		border-image: linear-gradient(90deg, rgba(255, 255, 255, 0.18), transparent 85%) 1;
+		border-top: 1px solid var(--footer-rule);
+		border-image: linear-gradient(90deg, var(--footer-rule), transparent 85%) 1;
 		font-size: 0.8125rem;
 		line-height: 1.6;
 	}
@@ -126,22 +126,22 @@
 	}
 
 	.bottom a {
-		color: #d0d0d0;
+		color: var(--footer-fine-link);
 		text-underline-offset: 3px;
 	}
 
 	.bottom a:hover {
-		color: var(--accent);
+		color: var(--accent-text);
 	}
 
 	/* Claude's brand terracotta */
 	.bottom a.claude {
-		color: #d97757;
+		color: var(--claude);
 		font-weight: 600;
 	}
 
 	.bottom a.claude:hover {
-		color: #e8957a;
+		color: var(--claude-hover);
 	}
 
 	@media (max-width: 760px) {

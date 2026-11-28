@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { navLinks as links } from '#lib';
+	import ThemeToggle from './ThemeToggle.svelte';
 
 	let open = $state(false);
 </script>
@@ -11,15 +12,19 @@
 			<span class="tag">Independent guide</span>
 		</a>
 
-		<button class="toggle" aria-expanded={open} aria-controls="site-nav" onclick={() => (open = !open)}>
-			{open ? 'Close' : 'Menu'}
-		</button>
+		<div class="controls">
+			<nav id="site-nav" class:open>
+				{#each links as link (link.href)}
+					<a href={link.href} onclick={() => (open = false)}>{link.label}</a>
+				{/each}
+			</nav>
 
-		<nav id="site-nav" class:open>
-			{#each links as link (link.href)}
-				<a href={link.href} onclick={() => (open = false)}>{link.label}</a>
-			{/each}
-		</nav>
+			<ThemeToggle />
+
+			<button class="toggle" aria-expanded={open} aria-controls="site-nav" onclick={() => (open = !open)}>
+				{open ? 'Close' : 'Menu'}
+			</button>
+		</div>
 	</div>
 </header>
 
@@ -63,6 +68,12 @@
 		text-transform: uppercase;
 	}
 
+	.controls {
+		display: flex;
+		align-items: center;
+		gap: 28px;
+	}
+
 	nav {
 		display: flex;
 		gap: 28px;
@@ -76,7 +87,7 @@
 	}
 
 	nav a:hover {
-		color: var(--accent);
+		color: var(--accent-text);
 	}
 
 	.toggle {
@@ -92,6 +103,10 @@
 	@media (max-width: 820px) {
 		.toggle {
 			display: block;
+		}
+
+		.controls {
+			gap: 10px;
 		}
 
 		.tag {
