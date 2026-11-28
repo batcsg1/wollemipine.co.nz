@@ -22,8 +22,8 @@
 	--accent: #c9db6b;
 	--accent-ink: #0e1712;
 
-	--font-display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
-	--font-body: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+	--font-display: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+	--font-body: 'Inter', system-ui, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
 	--container: 1180px;
@@ -56,9 +56,9 @@ h3 {
 	margin: 0;
 	color: var(--text);
 	font-family: var(--font-display);
-	font-weight: 700;
-	letter-spacing: -0.015em;
-	line-height: 1.05;
+	font-weight: 400;
+	letter-spacing: 0.01em;
+	line-height: 0.95;
 }
 
 p {

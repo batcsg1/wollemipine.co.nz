@@ -50,7 +50,8 @@
 	.name {
 		color: var(--text);
 		font-family: var(--font-display);
-		font-weight: 700;
+		font-weight: 400;
+		letter-spacing: 0.02em;
 		font-size: 1.25rem;
 	}
 

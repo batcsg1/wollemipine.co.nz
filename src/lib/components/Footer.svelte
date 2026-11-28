@@ -69,9 +69,9 @@
 	.name {
 		color: #f2f2f2;
 		font-family: var(--font-display);
-		font-weight: 700;
+		font-weight: 400;
 		font-size: 1.75rem;
-		letter-spacing: -0.015em;
+		letter-spacing: 0.02em;
 		text-decoration: none;
 	}
 
