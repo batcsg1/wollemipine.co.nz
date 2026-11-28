@@ -66,10 +66,24 @@
 		}
 	];
 
-	const nurseries = [
-		{ name: '[NURSERY NAME]', detail: '[REGION · WEBSITE]' },
-		{ name: '[NURSERY NAME]', detail: '[REGION · WEBSITE]' },
-		{ name: '[NURSERY NAME]', detail: '[REGION · WEBSITE]' }
+	const nurseries: { name: string; detail: string; href?: string }[] = [
+		{
+			name: 'The Plant Company',
+			detail: "Napier, Hawke's Bay · online, ships NZ-wide",
+			href: 'https://www.theplantcompany.co.nz/shop/plants/latin/w/wollemia'
+		},
+		{
+			name: 'Ambrosia Nurseries',
+			detail: 'Prebbleton, Canterbury · licensed NZ grower, sold through garden centres'
+		}
+	];
+
+	const furtherReading = [
+		{
+			title: "Planting significant trees for Fascination of Plants Day and Scion's 70th year",
+			source: 'Scion (NZ Forest Research Institute) · 2017',
+			href: 'https://www.scionresearch.com/news-and-events/news/news-archive/2017/planting-significant-trees-for-fascination-of-plants-day-and-scions-70th-year'
+		}
 	];
 </script>
 
@@ -212,6 +226,18 @@
 			</figure>
 		{/each}
 
+		<div class="reading">
+			<span class="eyebrow">Further reading</span>
+			<ul class="table">
+				{#each furtherReading as article (article.href)}
+					<li class="row">
+						<a href={article.href} target="_blank" rel="noopener noreferrer">{article.title}</a>
+						<span>{article.source}</span>
+					</li>
+				{/each}
+			</ul>
+		</div>
+
 		<div class="actions">
 			<a class="btn" href="/">Find a Wollemi near you</a>
 			<a class="text-link" href="/">Submit a specimen</a>
@@ -232,9 +258,13 @@
 		</div>
 
 		<ul class="table nurseries">
-			{#each nurseries as n, i (i)}
+			{#each nurseries as n (n.name)}
 				<li class="row">
-					<strong>{n.name}</strong>
+					{#if n.href}
+						<a href={n.href} target="_blank" rel="noopener noreferrer">{n.name}</a>
+					{:else}
+						<strong>{n.name}</strong>
+					{/if}
 					<span>{n.detail}</span>
 				</li>
 			{/each}
@@ -475,13 +505,35 @@
 		color: var(--text-muted);
 	}
 
-	/* Nursery */
+	/* Nursery list and further reading: linked name on the left, detail on the right */
+	.nurseries a,
+	.reading a {
+		color: var(--text);
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-color: var(--line-strong);
+		text-underline-offset: 4px;
+	}
+
+	.nurseries a:hover,
+	.reading a:hover {
+		color: var(--accent-text);
+		text-decoration-color: currentColor;
+	}
+
 	.nurseries strong {
 		color: var(--text);
 	}
 
-	.nurseries span {
+	.nurseries span,
+	.reading span {
 		color: var(--text-muted);
+		font-size: 0.875rem;
+		text-align: right;
+	}
+
+	.reading {
+		margin-top: 56px;
 	}
 
 	/* About */
