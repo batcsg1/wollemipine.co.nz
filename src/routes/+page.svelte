@@ -4,13 +4,8 @@
 	import chch2 from '#lib/assets/christchurch_wollemi2.webp';
 	import chch3 from '#lib/assets/christchurch_wollemi3.webp';
 	import chch4 from '#lib/assets/christchurch_wollemi4.webp';
-
-	const christchurchPhotos = [
-		{ src: chch1, alt: 'A tall, narrow Wollemi pine on a lawn at dusk, with glasshouses behind it' },
-		{ src: chch2, alt: 'A young Wollemi pine in a bark-mulched bed beside a large spreading tree' },
-		{ src: chch3, alt: 'A slender Wollemi pine with yellow-green fronds on a lawn beside a path' },
-		{ src: chch4, alt: 'A Wollemi pine with a bare lower trunk beside a garden path' }
-	];
+	import dud1 from '#lib/assets/dunedin_wollemi1.webp';
+	import dud2 from '#lib/assets/dunedin_wollemi2.webp';
 
 	const stats = [
 		{ value: '~200 million years', label: 'Age of the oldest fossils linked to its lineage.' },
@@ -52,10 +47,23 @@
 		{
 			place: 'Christchurch Botanic Gardens',
 			town: 'Christchurch, Canterbury',
-			planted: 'Planted 2013 · first in NZ'
+			planted: 'Planted 2013 · first in NZ',
+			photos: [
+				{ src: chch1, alt: 'A tall, narrow Wollemi pine on a lawn at dusk, with glasshouses behind it' },
+				{ src: chch2, alt: 'A young Wollemi pine in a bark-mulched bed beside a large spreading tree' },
+				{ src: chch3, alt: 'A slender Wollemi pine with yellow-green fronds on a lawn beside a path' },
+				{ src: chch4, alt: 'A Wollemi pine with a bare lower trunk beside a garden path' }
+			]
 		},
-		{ place: '[SPECIMEN LOCATION]', town: '[TOWN, REGION]', planted: '[YEAR PLANTED]' },
-		{ place: '[SPECIMEN LOCATION]', town: '[TOWN, REGION]', planted: '[YEAR PLANTED]' }
+		{
+			place: 'Dunedin Botanic Garden',
+			town: 'Dunedin, Otago',
+			planted: '[YEAR PLANTED]',
+			photos: [
+				{ src: dud1, alt: 'A staked young Wollemi pine with round cones at its branch tips, among grey-green shrubs' },
+				{ src: dud2, alt: 'A small Wollemi pine with yellow-green fronds in a mulched bed between shrubs' }
+			]
+		}
 	];
 
 	const nurseries = [
@@ -191,18 +199,18 @@
 			{/each}
 		</div>
 
-		<figure class="gallery">
-			<div class="gallery-grid">
-				{#each christchurchPhotos as photo, i (i)}
-					<a class="gallery-item" href={photo.src} target="_blank" rel="noopener">
-						<img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
-					</a>
-				{/each}
-			</div>
-			<figcaption>
-				Wollemi pines at Christchurch Botanic Gardens · Photos: Samuel Batchelor
-			</figcaption>
-		</figure>
+		{#each specimens as s (s.place)}
+			<figure class="gallery">
+				<div class="gallery-grid">
+					{#each s.photos as photo, i (i)}
+						<a class="gallery-item" href={photo.src} target="_blank" rel="noopener">
+							<img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+						</a>
+					{/each}
+				</div>
+				<figcaption>Wollemi pines at {s.place} · Photos: Samuel Batchelor</figcaption>
+			</figure>
+		{/each}
 
 		<div class="actions">
 			<a class="btn" href="/">Find a Wollemi near you</a>
