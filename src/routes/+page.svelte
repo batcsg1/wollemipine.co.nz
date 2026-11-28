@@ -74,7 +74,8 @@
 		},
 		{
 			name: 'Ambrosia Nurseries',
-			detail: 'Prebbleton, Canterbury · licensed NZ grower, sold through garden centres'
+			detail: 'Prebbleton, Canterbury · licensed NZ grower, sold through garden centres',
+			href: 'https://www.gardeningsolutionz.co.nz/'
 		}
 	];
 
