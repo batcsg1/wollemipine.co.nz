@@ -6,6 +6,7 @@
 	import chch4 from '#lib/assets/christchurch_wollemi4.webp';
 	import dud1 from '#lib/assets/dunedin_wollemi1.webp';
 	import dud2 from '#lib/assets/dunedin_wollemi2.webp';
+	import ArticleCarousel, { type Article } from '#lib/components/ArticleCarousel.svelte';
 
 	const stats = [
 		{ value: '~200 million years', label: 'Age of the oldest fossils linked to its lineage.' },
@@ -79,11 +80,86 @@
 		}
 	];
 
-	const furtherReading = [
+	// Cards show the article's own photo (loaded from the publisher) when it has one,
+	// otherwise one of the site's own photos
+	const ownPhoto = (where: string) => `Photo: Samuel Batchelor · ${where}`;
+
+	const furtherReading: Article[] = [
+		{
+			title: 'Help Us Buy a Dinosaur',
+			source: 'NZ Plant Conservation Network',
+			date: '14 Oct 2005',
+			summary:
+				"When the first Wollemi pines went to auction at Sotheby's, the NZPCN appealed for funds to buy a grove of five, named the Given Collection after botanist David Given, with one to be planted at each of New Zealand's main botanic gardens.",
+			href: 'https://www.nzpcn.org.nz/nzpcn/news/news-flash-help-us-buy-a-dinosaur/',
+			image: dud1,
+			imageAlt: 'A staked young Wollemi pine with cones at its branch tips',
+			imageCredit: ownPhoto('Dunedin Botanic Garden')
+		},
+		{
+			title: 'Rare old tree planted in Garden City',
+			source: 'RNZ',
+			date: '30 Jan 2013',
+			summary:
+				"New Zealand's first Wollemi pine went into the ground at Christchurch Botanic Gardens to mark the gardens' 150th anniversary, on the same day the Gondwana Garden opened.",
+			href: 'https://www.rnz.co.nz/news/national/126851/rare-old-tree-planted-in-garden-city',
+			image: chch1,
+			imageAlt: 'A tall, narrow Wollemi pine on a lawn at dusk',
+			imageCredit: ownPhoto('Christchurch Botanic Gardens')
+		},
+		{
+			title: 'Rare Wollemi tree at Auckland Botanic Gardens',
+			source: 'OurAuckland, Auckland Council',
+			date: 'Dec 2015',
+			summary:
+				"Auckland Botanic Gardens announced a conservation refuge for six endangered Wollemi pines in its Gondwana Arboretum, where the kauri's Australian cousin joins other ancient southern plants.",
+			href: 'https://ourauckland.aucklandcouncil.govt.nz/news/2015/12/wollemi',
+			image: dud2,
+			imageAlt: 'A small Wollemi pine with yellow-green fronds in a mulched bed',
+			imageCredit: ownPhoto('Dunedin Botanic Garden')
+		},
+		{
+			title: 'Scion hosts ceremonial planting of Gallipoli and Wollemi pine',
+			source: 'Rotorua Daily Post, NZ Herald',
+			date: '18 May 2017',
+			summary:
+				"Scion planted a Wollemi pine at its Rotorua campus for International Fascination of Plants Day in its 70th year. The article notes that all of New Zealand's Wollemi pines originate from Scion's tissue-culture collection.",
+			href: 'https://www.nzherald.co.nz/rotorua-daily-post/news/scion-hosts-ceremonial-planting-of-gallipoli-and-wollemi-pine/LW3I64YJQHQETEQZPMHWKKEE3Q',
+			image: myWollemi,
+			imageAlt: 'A young Wollemi pine with bright green fronds in a blue pot',
+			imageCredit: ownPhoto('my own tree'),
+			articlePhoto: {
+				src: 'https://www.nzherald.co.nz/resizer/v2/LYS7YRXROLR2XAZYCWD76DPD6Q.jpg?auth=a3f457c91ddf535a5ef6874564fa85dca7caca5b659160eaa5a3efc6bad7f231&width=1200&height=675&quality=70&smart=true',
+				alt: 'Cathy Hargreaves and Alison Stewart examine the Wollemi pine after planting it at the Scion campus',
+				credit: 'Photo: Supplied, via Rotorua Daily Post'
+			}
+		},
 		{
 			title: "Planting significant trees for Fascination of Plants Day and Scion's 70th year",
-			source: 'Scion (NZ Forest Research Institute) · 2017',
-			href: 'https://www.scionresearch.com/news-and-events/news/news-archive/2017/planting-significant-trees-for-fascination-of-plants-day-and-scions-70th-year'
+			source: 'Scion',
+			date: '2017',
+			summary:
+				"Scion's own account of the significant trees planted at its Rotorua campus in 2017, a Wollemi pine among them, to mark Fascination of Plants Day and the institute's 70th year.",
+			href: 'https://scionresearch.com/news-and-events/news/2017/planting-significant-trees-for-fascination-of-plants-day-and-scions-70th-year',
+			image: chch3,
+			imageAlt: 'A slender Wollemi pine with yellow-green fronds on a lawn',
+			imageCredit: ownPhoto('Christchurch Botanic Gardens')
+		},
+		{
+			title: 'Rare conifers on show in Botanic Gardens',
+			source: 'Newsline, Christchurch City Council',
+			date: '10 Jul 2020',
+			summary:
+				"Six Wollemi pines were planted in an avenue near the Visitor Centre at Christchurch Botanic Gardens, joining the country's first, planted near the children's playground in 2013. Another group was planned for the Gondwana garden.",
+			href: 'https://newsline.ccc.govt.nz/news/story/rare-conifers-on-show-in-botanic-gardens',
+			image: chch4,
+			imageAlt: 'A Wollemi pine beside a garden path',
+			imageCredit: ownPhoto('Christchurch Botanic Gardens'),
+			articlePhoto: {
+				src: 'https://newsline.ccc.govt.nz/assets/Newsline/2020/07-July-2020/SQ-Trees-2-v2__FillWzg1NSw0ODFd.jpg',
+				alt: 'Newly planted Wollemi pines at Christchurch Botanic Gardens',
+				credit: 'Photo: Christchurch City Council'
+			}
 		}
 	];
 </script>
@@ -229,14 +305,8 @@
 
 		<div class="reading">
 			<span class="eyebrow">Further reading</span>
-			<ul class="table">
-				{#each furtherReading as article (article.href)}
-					<li class="row">
-						<a href={article.href} target="_blank" rel="noopener noreferrer">{article.title}</a>
-						<span>{article.source}</span>
-					</li>
-				{/each}
-			</ul>
+			<h3 class="reading-title">The Wollemi in the New Zealand news</h3>
+			<ArticleCarousel articles={furtherReading} />
 		</div>
 
 		<div class="actions">
@@ -506,9 +576,8 @@
 		color: var(--text-muted);
 	}
 
-	/* Nursery list and further reading: linked name on the left, detail on the right */
-	.nurseries a,
-	.reading a {
+	/* Nursery list: linked name on the left, detail on the right */
+	.nurseries a {
 		color: var(--text);
 		font-weight: 600;
 		text-decoration: underline;
@@ -516,8 +585,7 @@
 		text-underline-offset: 4px;
 	}
 
-	.nurseries a:hover,
-	.reading a:hover {
+	.nurseries a:hover {
 		color: var(--accent-text);
 		text-decoration-color: currentColor;
 	}
@@ -526,15 +594,19 @@
 		color: var(--text);
 	}
 
-	.nurseries span,
-	.reading span {
+	.nurseries span {
 		color: var(--text-muted);
 		font-size: 0.875rem;
 		text-align: right;
 	}
 
 	.reading {
-		margin-top: 56px;
+		margin-top: 72px;
+	}
+
+	.reading-title {
+		font-size: clamp(1.75rem, 3vw, 2.25rem);
+		margin-bottom: 28px;
 	}
 
 	/* About */
