@@ -1,5 +1,16 @@
 <script lang="ts">
 	import myWollemi from '#lib/assets/mywollemi.webp';
+	import chch1 from '#lib/assets/christchurch_wollemi1.webp';
+	import chch2 from '#lib/assets/christchurch_wollemi2.webp';
+	import chch3 from '#lib/assets/christchurch_wollemi3.webp';
+	import chch4 from '#lib/assets/christchurch_wollemi4.webp';
+
+	const christchurchPhotos = [
+		{ src: chch1, alt: 'A tall, narrow Wollemi pine on a lawn at dusk, with glasshouses behind it' },
+		{ src: chch2, alt: 'A young Wollemi pine in a bark-mulched bed beside a large spreading tree' },
+		{ src: chch3, alt: 'A slender Wollemi pine with yellow-green fronds on a lawn beside a path' },
+		{ src: chch4, alt: 'A Wollemi pine with a bare lower trunk beside a garden path' }
+	];
 
 	const stats = [
 		{ value: '~200 million years', label: 'Age of the oldest fossils linked to its lineage.' },
@@ -179,6 +190,19 @@
 				</div>
 			{/each}
 		</div>
+
+		<figure class="gallery">
+			<div class="gallery-grid">
+				{#each christchurchPhotos as photo, i (i)}
+					<a class="gallery-item" href={photo.src} target="_blank" rel="noopener">
+						<img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+					</a>
+				{/each}
+			</div>
+			<figcaption>
+				Wollemi pines at Christchurch Botanic Gardens · Photos: Samuel Batchelor
+			</figcaption>
+		</figure>
 
 		<div class="actions">
 			<a class="btn" href="/">Find a Wollemi near you</a>
@@ -398,6 +422,45 @@
 		color: var(--text);
 	}
 
+	/* Christchurch photo gallery */
+	.gallery {
+		margin: 48px 0 0;
+	}
+
+	.gallery-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 16px;
+	}
+
+	.gallery-item {
+		display: block;
+		aspect-ratio: 3 / 5;
+		overflow: hidden;
+		background: var(--grad-surface);
+		border: 1px solid var(--line-strong);
+		border-image: var(--fade-box) 1;
+	}
+
+	.gallery-item img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 40%;
+		transition: transform 0.4s ease;
+	}
+
+	.gallery-item:hover img {
+		transform: scale(1.04);
+	}
+
+	.gallery figcaption {
+		margin-top: 14px;
+		color: var(--text-muted);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+	}
+
 	.mono {
 		font-family: var(--font-mono);
 		font-size: 0.8125rem;
@@ -432,6 +495,11 @@
 
 		.register-row {
 			grid-template-columns: 1fr;
+		}
+
+		.gallery-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 12px;
 		}
 	}
 </style>

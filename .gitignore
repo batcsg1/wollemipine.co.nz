@@ -21,3 +21,6 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Original full-size photos (the site uses the .webp copies)
+src/lib/assets/*.png
