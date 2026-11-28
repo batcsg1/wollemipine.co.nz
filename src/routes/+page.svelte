@@ -1,4 +1,6 @@
 <script lang="ts">
+	import myWollemi from '#lib/assets/mywollemi.webp';
+
 	const stats = [
 		{ value: '~200 million years', label: 'Age of the oldest fossils linked to its lineage.' },
 		{ value: '1994', label: 'Found alive in Wollemi National Park, New South Wales.' },
@@ -78,9 +80,14 @@
 		</div>
 
 		<figure class="photo">
-			<figcaption class="placeholder">
-				[YOUR PHOTO: Wollemi foliage, close up. Your own shot or a freely licensed one, credited.]
-			</figcaption>
+			<img
+				src={myWollemi}
+				alt="A young Wollemi pine with bright green fronds, growing in a blue pot in a New Zealand garden"
+				width="1080"
+				height="1440"
+				fetchpriority="high"
+			/>
+			<figcaption>My own Wollemi pine · Photo: Samuel Batchelor</figcaption>
 		</figure>
 	</div>
 </section>
@@ -243,15 +250,36 @@
 	}
 
 	.photo {
+		position: relative;
 		margin: 0;
 		min-height: 400px;
 		height: 100%;
-		display: flex;
-		align-items: flex-end;
-		padding: 20px;
+		overflow: hidden;
 		background: var(--grad-surface);
 		border: 1px solid var(--line-strong);
 		border-image: var(--fade-box) 1;
+	}
+
+	.photo img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		/* keep the fronds in frame when the box crops the photo */
+		object-position: 50% 35%;
+	}
+
+	.photo figcaption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		padding: 40px 20px 16px;
+		background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+		color: #e6e6e6;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
 	}
 
 	/* Stats strip */
@@ -398,7 +426,8 @@
 		}
 
 		.photo {
-			min-height: 280px;
+			min-height: 0;
+			aspect-ratio: 4 / 5;
 		}
 
 		.register-row {
